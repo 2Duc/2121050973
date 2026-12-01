@@ -7,6 +7,16 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body style="height: 50000">
+    <?php 
+      include '../Bai_13/connect.php';
+      $sqlTheLoai = "select * from phim p 
+        join phim_the_loai ptl
+        on p.id = ptl.phim_id
+        join the_loai tl
+        on ptl.the_loai_id = tl.id
+      ";
+      $resultTheLoai = mysqli_query($conn, $sqlTheLoai);
+    ?>
     <header>
       <nav class="danh-muc">
         <ul class="danh-sach-muc">
@@ -63,7 +73,41 @@
           allowfullscreen
         ></iframe>
       </div>
+      <?php 
+        while ($row = mysqli_fetch_array($resultTheLoai)) {
+      ?>
       <div class="danh-sach-the-loai">
+        <div class="the-loai">
+          <div class="ten-the-loai">
+            <h2><?php echo $row['ten_the_loai'] ?></h2>
+              <div class="phim">
+                <?php 
+                  // $listPhim ;
+                  // $tenTheLoai = $_POST['ten_the_loai'];
+                  $sqlPhim = "select * from phim p 
+                    join phim_the_loai ptl
+                    on p.id = ptl.phim_id
+                    join the_loai tl
+                    on ptl.the_loai_id = tl.id
+                  ";
+                  $resultPhim = mysqli_query($conn, $sqlPhim);
+                  while ($phimRow = mysqli_fetch_array($resultPhim)) { 
+                    if ($phimRow['ten_the_loai'] == $row['ten_the_loai']) { 
+                ?>
+                    <img src="../Bai_13/<?php echo $phimRow['poster'] ?>" alt="" class="phim-poster">
+                <?php
+                    }
+                  }
+                ?>
+              </div>
+            
+          </div>
+        </div>
+      </div>
+      <?php 
+        }
+      ?>
+      <!-- <div class="danh-sach-the-loai">
         <div class="the-loai">
           <div class="ten-the-loai">
             <h2>Hoạt hình</h2>
@@ -293,7 +337,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </main>
 
     <script src="script.js"></script>
@@ -320,6 +364,7 @@
             <p>Thông báo pháp lý</p>
         </div>
     </footer> -->
-    <!-- Bài về nhà: click vào phim nào hiện banner phim đấy -->
+    <!-- Hiển thị phim từ database -->
+    <!-- Làm giao diện dashboard -->
   </body>
 </html>
