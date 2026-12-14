@@ -197,7 +197,7 @@
             <div class="i-text">
             <input type="file" name="fileToUpload" id="" placeholder="Poster">
         </div>
-        <button>Thêm</button>
+        <button name="submit">Thêm</button>
    
     </form>
 

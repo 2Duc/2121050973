@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      nav {
+        background-color: orange;
+      }
+      .thanh-dieu-huong {
+        display: flex;
+        justify-content: space-evenly;
+      }
+      .logo {
+        img {
+          height: 30px;
+        }
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+      .nut-bam {
+        padding: 5px;
+      }
+      .nut-cta,
+      .nut-tim-kiem {
+        background-color: orangered;
+        border: orangered;
+        border-radius: 20px;
+        color: white;
+        padding: 7px;
+      }
+      .link-dieu-huong,
+      .nut-bam {
+        padding: 5px;
+      }
+
+      .tim-kiem {
+        border-radius: 20px;
+        background-color: orange;
+        padding: 2px 10px;
+        margin: 10px 0;
+      }
+      .o-nhap {
+        display: flex;
+        gap: 15px;
+      }
+      .o-tim-kiem {
+        height: 30px;
+        border: none;
+        border-radius: 15px;
+      }
+
+      .danh-sach-ket-qua {
+        display: flex;
+        gap: 10px;
+      }
+
+      .ket-qua {
+        border: gray;
+        img {
+          height: 150px;
+          width: 150px;
+        }
+      }
+
+      footer {
+        .footer-info {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+        }
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="thanh-dieu-huong">
+          <div class="logo"><img src="./assets/soft365.png" alt="" /></div>
+          <div class="link-dieu-huong">
+            <a href="#!">TRANG CHỦ</a>
+            <a href="#!">GIỚI THIỆU</a>
+            <a href="#!">DỊCH VỤ</a>
+            <a href="#!">TIN TỨC</a>
+            <a href="#!">LIÊN HỆ</a>
+          </div>
+          <div class="nut-bam"><button class="nut-cta">NÚT CTA</button></div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="tim-kiem">
+        <h2>TÌM KIẾM / BỘ LỌC</h2>
+        <div class="o-nhap">
+          <input type="text" class="o-tim-kiem" placeholder="KHU VỰC" />
+          <input type="text" class="o-tim-kiem" placeholder="LOẠI HÌNH" />
+          <input type="text" class="o-tim-kiem" placeholder="KHOẢNG GIÁ" />
+        </div>
+        <div class="nut-bam">
+          <button class="nut-tim-kiem">TÌM KIẾM</button>
+        </div>
+      </div>
+      <div class="danh-muc-ket-qua">
+        <h2>DANH MỤC / KẾT QUẢ</h2>
+        <div class="danh-sach-ket-qua">
+          <div class="ket-qua">
+            <img src="./assets/banner.jpg" alt="" />
+            <h6>NỘI DUNG 1</h6>
+            <p></p>
+          </div>
+          <div class="ket-qua">
+            <img src="./assets/images.jpg" alt="" />
+            <h6>HÌNH ẢNH 2</h6>
+            <p></p>
+          </div>
+          <div class="ket-qua">
+            <img src="./assets/download.webp" alt="" />
+            <h6>TIÊU ĐỀ 3</h6>
+            <p></p>
+          </div>
+          <div class="sidebar">
+            <h6>SIDEBAR</h6>
+            <p></p>
+            <p></p>
+            <p></p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-info">
+        <p>THÔNG TIN LIÊN HỆ</p>
+        <p>LIÊN KẾT</p>
+        <p>BẢN QUYỀN</p>
+      </div>
+    </footer>
+  </body>
+</html>

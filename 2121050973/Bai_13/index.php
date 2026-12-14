@@ -34,6 +34,7 @@
             <li><a href="index.php?page_layout=taikhoan">Tài khoản</a></li>
             <li><a href="index.php?page_layout=theloai">Thể loại</a></li>
             <li><a href="index.php?page_layout=phim">Phim</a></li>
+            <li><a href="index.php?page_layout=dangxuat">phim</a></li>
         </ul>
     </nav>
 
@@ -79,6 +80,10 @@
                     break;
                 case 'xoaphim':
                     include 'xoaphim.php';
+                    break;
+                case 'dangxuat':
+                    session_destroy();
+                    header('Location: dangnhap.php');
                     break;
             }
         }
