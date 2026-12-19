@@ -31,9 +31,20 @@
 </head>
 <body>
     <h1>Cập nhật phim</h1>
-    <form class="khoi" action="index.php?page_layout=capnhatphim" method="POST">
+    <?php 
+        session_start();
+        include 'connect.php';
+
+        $id = isset($_GET['id']) ? $_GET['id'] : '';
+
+        // Truy vấn phim cần sửa
+        $sql_select = "SELECT * FROM phim WHERE id = '$id'";
+        $result_select = mysqli_query($conn, $sql_select);
+        $row = mysqli_fetch_assoc($result_select);
+    ?>
+    <form class="khoi" action="index.php?page_layout=capnhatphim&id=<?php echo $row['id'];  ?>" method="POST">
         <div class="i-text">
-            <input type="text" name="tenPhim" id="" placeholder="Tên Phim">
+            <input type="text" name="tenPhim" id="" value="<?php echo $row['id']; ?>" placeholder="Tên Phim">
         </div>
         <div class="i-text">
             <input type="text" name="quocGia" id="" placeholder="Quốc gia">
