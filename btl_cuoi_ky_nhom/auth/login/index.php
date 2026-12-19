@@ -43,23 +43,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Đăng nhập</title>
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
 </head>
-<body>
-    <h1>Đăng nhập</h1>
-    <?php if ($error !== ''): ?>
-        <p role="alert"><?php echo e($error); ?></p>
-    <?php endif; ?>
-    <form method="post" action="">
-        <?php echo csrf_field(); ?>
-        <label>
-            Tên đăng nhập
-            <input type="text" name="username" value="<?php echo e($_POST['username'] ?? ''); ?>" required>
-        </label>
-        <label>
-            Mật khẩu
-            <input type="password" name="password" required>
-        </label>
-        <button type="submit">Đăng nhập</button>
-    </form>
+<body class="auth-page">
+    <main class="auth-card">
+        <h1>Đăng nhập</h1>
+        <?php if ($error !== ''): ?>
+            <p class="form-alert" role="alert"><?php echo e($error); ?></p>
+        <?php endif; ?>
+        <form method="post" action="">
+            <?php echo csrf_field(); ?>
+            <label>
+                Tên đăng nhập
+                <input type="text" name="username" value="<?php echo e($_POST['username'] ?? ''); ?>" required>
+            </label>
+            <label>
+                Mật khẩu
+                <input type="password" name="password" required>
+            </label>
+            <button class="button" type="submit">Đăng nhập</button>
+        </form>
+    </main>
 </body>
 </html>

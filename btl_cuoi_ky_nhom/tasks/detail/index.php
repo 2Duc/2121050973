@@ -50,9 +50,20 @@ $role = project_role($pdo, (int) $_SESSION['user_id'], (int) $task['project_id']
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e($task['title']); ?></title>
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
 </head>
-<body>
-    <h1><?php echo e($task['title']); ?></h1>
+<body class="app-body">
+    <div class="app-shell">
+        <?php require __DIR__ . '/../../includes/sidebar.php'; ?>
+        <div class="app-main">
+            <?php require __DIR__ . '/../../includes/header.php'; ?>
+            <main class="main-content">
+                <div class="page-heading">
+                    <div>
+                        <span class="page-eyebrow">Chi tiết công việc</span>
+                        <h1><?php echo e($task['title']); ?></h1>
+                    </div>
+                </div>
     <p>Dự án: <?php echo e($task['project_name']); ?></p>
     <p><?php echo nl2br(e($task['description'] ?? '')); ?></p>
 
@@ -66,7 +77,7 @@ $role = project_role($pdo, (int) $_SESSION['user_id'], (int) $task['project_id']
                 <form method="post" action="<?php echo e(app_url('tasks/comments/delete/')); ?>">
                     <?php echo csrf_field(); ?>
                     <input type="hidden" name="comment_id" value="<?php echo (int) $comment['id']; ?>">
-                    <button type="submit" onclick="return confirm('Xóa comment này?')">Xóa</button>
+                    <button type="submit" data-confirm="Xóa comment này?">Xóa</button>
                 </form>
             <?php endif; ?>
         </article>
@@ -80,5 +91,10 @@ $role = project_role($pdo, (int) $_SESSION['user_id'], (int) $task['project_id']
         </label>
         <button type="submit">Gửi comment</button>
     </form>
+            </main>
+            <?php require __DIR__ . '/../../includes/footer.php'; ?>
+        </div>
+    </div>
+    <script src="<?php echo e(app_url('assets/js/main.js')); ?>" defer></script>
 </body>
 </html>
