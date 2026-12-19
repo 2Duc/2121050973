@@ -25,6 +25,7 @@ $notifications = $statement->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thông báo</title>
     <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/notifications.css')); ?>">
 </head>
 <body class="app-body">
     <div class="app-shell">

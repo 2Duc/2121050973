@@ -1,0 +1,67 @@
+
+/* Giao diện thông báo - Frontend 2 */
+
+.notification-list {
+    gap: 14px;
+}
+
+.notification-item {
+    padding: 20px;
+    min-height: 85px;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+
+.notification-item:hover {
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+}
+
+.notification-item.unread {
+    border-left: 4px solid var(--primary);
+    background: #eff6ff;
+}
+
+.notification-item a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.notification-item a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.notification-item small {
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.notification-dot {
+    margin-right: 6px;
+    font-size: 1.2rem;
+}
+
+.notification-item .button {
+    white-space: nowrap;
+}
+
+.notification-list .empty-state {
+    padding: 60px 20px;
+    border: 1px dashed var(--border);
+}
+
+@media (max-width: 560px) {
+    .notification-item {
+        padding: 16px;
+    }
+
+    .notification-item form {
+        width: 100%;
+    }
+
+    .notification-item .button {
+        width: 100%;
+    }
+}
+.notification-item.unread .notification-dot {
+    color: #ef4444;
+}
