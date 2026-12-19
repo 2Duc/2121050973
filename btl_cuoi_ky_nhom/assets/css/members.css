@@ -1,0 +1,54 @@
+/* Giao diện quản lý thành viên */
+
+.members-page h2 {
+    margin: 20px 0 16px;
+    font-size: 1.1rem;
+}
+
+.members-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.members-page th,
+.members-page td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.members-page th {
+    background: #f8fafc;
+    color: var(--muted);
+}
+
+.members-page tbody tr:hover {
+    background: #f8fbff;
+}
+
+.members-page select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.members-page button {
+    padding: 8px 12px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+}
+
+.members-page button[data-confirm] {
+    color: #b42318;
+    background: #fee4e2;
+    border-color: #fecaca;
+}
+
+.members-page {
+    overflow-x: auto;
+}
