@@ -55,9 +55,20 @@ $base = app_url('projects/members/');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thành viên dự án</title>
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
 </head>
-<body>
-    <h1>Thành viên: <?php echo e($project['name']); ?></h1>
+<body class="app-body">
+    <div class="app-shell">
+        <?php require __DIR__ . '/../../includes/sidebar.php'; ?>
+        <div class="app-main">
+            <?php require __DIR__ . '/../../includes/header.php'; ?>
+            <main class="main-content">
+                <div class="page-heading">
+                    <div>
+                        <span class="page-eyebrow">Dự án</span>
+                        <h1>Thành viên: <?php echo e($project['name']); ?></h1>
+                    </div>
+                </div>
 
     <?php if ($canManageMembers && $availableUsers): ?>
         <h2>Thêm thành viên</h2>
@@ -93,7 +104,7 @@ $base = app_url('projects/members/');
                 <td><?php echo e($member['joined_at']); ?></td>
                 <td>
                     <?php if ($canChangeRoles): ?>
-                        <form method="post" action="<?php echo e(app_url('projects/members/role/')); ?>" style="display:inline">
+                        <form class="inline-form" method="post" action="<?php echo e(app_url('projects/members/role/')); ?>">
                             <?php echo csrf_field(); ?>
                             <input type="hidden" name="project_id" value="<?php echo (int) $projectId; ?>">
                             <input type="hidden" name="user_id" value="<?php echo (int) $member['user_id']; ?>">
@@ -106,11 +117,11 @@ $base = app_url('projects/members/');
                         </form>
                     <?php endif; ?>
                     <?php if ($canManageMembers): ?>
-                        <form method="post" action="<?php echo e(app_url('projects/members/remove/')); ?>" style="display:inline">
+                        <form class="inline-form" method="post" action="<?php echo e(app_url('projects/members/remove/')); ?>">
                             <?php echo csrf_field(); ?>
                             <input type="hidden" name="project_id" value="<?php echo (int) $projectId; ?>">
                             <input type="hidden" name="user_id" value="<?php echo (int) $member['user_id']; ?>">
-                            <button type="submit" onclick="return confirm('Xóa thành viên khỏi dự án?')">Xóa</button>
+                            <button type="submit" data-confirm="Xóa thành viên khỏi dự án?">Xóa</button>
                         </form>
                     <?php endif; ?>
                 </td>
@@ -118,5 +129,10 @@ $base = app_url('projects/members/');
         <?php endforeach; ?>
         </tbody>
     </table>
+            </main>
+            <?php require __DIR__ . '/../../includes/footer.php'; ?>
+        </div>
+    </div>
+    <script src="<?php echo e(app_url('assets/js/main.js')); ?>" defer></script>
 </body>
 </html>

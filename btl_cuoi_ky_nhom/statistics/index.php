@@ -79,9 +79,20 @@ $statusColors = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thống kê</title>
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
 </head>
-<body>
-    <h1>Thống kê tiến độ</h1>
+<body class="app-body">
+    <div class="app-shell">
+        <?php require __DIR__ . '/../includes/sidebar.php'; ?>
+        <div class="app-main">
+            <?php require __DIR__ . '/../includes/header.php'; ?>
+            <main class="main-content">
+                <div class="page-heading">
+                    <div>
+                        <span class="page-eyebrow">Phân tích</span>
+                        <h1>Thống kê tiến độ</h1>
+                    </div>
+                </div>
 
     <h2>Tiến độ từng dự án</h2>
     <?php foreach ($projects as $project): ?>
@@ -146,5 +157,10 @@ $statusColors = [
         <?php endforeach; ?>
         </tbody>
     </table>
+            </main>
+            <?php require __DIR__ . '/../includes/footer.php'; ?>
+        </div>
+    </div>
+    <script src="<?php echo e(app_url('assets/js/main.js')); ?>" defer></script>
 </body>
 </html>
