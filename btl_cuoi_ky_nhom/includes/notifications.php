@@ -20,8 +20,8 @@ function create_notification(int $userId, string $type, string $message, ?string
     }
 
     $statement = $pdo->prepare(
-        'INSERT INTO notifications (user_id, type, message, link, is_read)
-         VALUES (?, ?, ?, ?, 0)'
+        'INSERT INTO notifications (user_id, type, title, message, link, is_read)
+         VALUES (?, ?, ?, ?, ?, 0)'
     );
     $statement->execute([$userId, $type, $message, $link]);
 }
