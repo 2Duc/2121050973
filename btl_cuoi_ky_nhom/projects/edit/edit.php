@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 require_once __DIR__ . '/../../includes/permissions.php';
+require_once __DIR__ . '/../../includes/notifications.php';
 
 require_login();
 $userId = current_user_id();
@@ -43,10 +44,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = $pdo->prepare(
-            'UPDATE projects SET name = ?, description = ?, updated_at = NOW() WHERE id = ?'
-        );
-        $stmt->execute([$old['name'], $old['description'], $projectId]);
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare(
+                'UPDATE projects SET name = ?, description = ?, updated_at = NOW() WHERE id = ?'
+            );
+            $stmt->execute([$old['name'], $old['description'], $projectId]);
+
+            notify_project_members(
+                $projectId,
+                'project_updated',
+                'Thông tin dự án ' . $old['name'] . ' đã được cập nhật.',
+                'tasks/board/?project_id=' . $projectId
+            );
+
+            $pdo->commit();
+        } catch (Throwable $ex) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $ex;
+        }
 
         flash('success', 'Cập nhật dự án thành công');
         redirect('projects/');
