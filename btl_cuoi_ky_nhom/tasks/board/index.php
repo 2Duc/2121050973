@@ -100,7 +100,7 @@ $statusLabels = [
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
                         <div class="view-switcher" aria-label="Chế độ hiển thị">
-                            <a class="<?php echo $view === 'kanban' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId)); ?>">Kanban</a>
+                            <a class="<?php echo $view === 'kanban' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId)); ?>">Bảng</a>
                             <a class="<?php echo $view === 'list' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId . '&view=list')); ?>">Danh sách</a>
                         </div>
                         <?php if ($canCreateTask): ?>
