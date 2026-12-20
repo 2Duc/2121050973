@@ -38,9 +38,12 @@ $stmt->execute([$taskId]);
 
 $stmt = $pdo->prepare(
     'INSERT INTO activity_logs (user_id, project_id, task_id, action, description, created_at)
-     VALUES (?, ?, ?, "delete_task", "Xóa task", NOW())'
+
+     VALUES (?, ?, NULL, "delete_task", "Xóa task", NOW())'
 );
-$stmt->execute([$userId, $projectId, $taskId]);
+$stmt->execute([$userId, $projectId]);
+
+     
 
 flash('success', 'Đã xóa task');
 redirect('tasks/board/?project_id=' . $projectId);

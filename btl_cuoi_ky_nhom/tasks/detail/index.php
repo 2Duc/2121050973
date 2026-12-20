@@ -96,6 +96,7 @@ $priorityLabels = [
     'urgent' => 'Khẩn cấp',
 ];
 
+
 $historyStatement = $pdo->prepare(
     'SELECT h.old_status, h.new_status,
             h.changed_at, u.full_name
@@ -196,6 +197,7 @@ $error = flash('error');
                 <div class="task-success">
                     <?= e($success) ?>
                 </div>
+
 
             <?php endif; ?>
 
