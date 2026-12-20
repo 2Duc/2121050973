@@ -107,7 +107,7 @@ $statusLabels = [
                             <a class="btn btn-primary" href="<?php echo e(app_url('tasks/create/?project_id=' . (int) $projectId)); ?>">+ Tạo task</a>
                         <?php endif; ?>
                         <?php if ($isOwner): ?>
-                            <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/edit/?project_id=' . (int) $projectId)); ?>">Sửa dự án</a>
+                            <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/edit/edit.php?project_id=' . (int) $projectId)); ?>">Sửa dự án</a>
                             <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/members/?project_id=' . (int) $projectId)); ?>">Thành viên</a>
                         <?php elseif (can_do($userId, (int) $projectId, 'member.add')): ?>
                             <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/members/?project_id=' . (int) $projectId)); ?>">Thành viên</a>
@@ -152,7 +152,7 @@ $statusLabels = [
                                                     <a class="button button-small button-secondary" href="<?php echo e(app_url('tasks/edit/?task_id=' . (int) $task['id'])); ?>">Sửa</a>
                                                 <?php endif; ?>
                                                 <?php if ($canDeleteTask): ?>
-                                                    <form method="POST" action="<?php echo e(app_url('tasks/delete/')); ?>" style="display:inline;" onsubmit="return confirm('Xóa task này?');">
+                                                    <form method="POST" action="<?php echo e(app_url('tasks/delete/delete.php')); ?>" style="display:inline;" onsubmit="return confirm('Xóa task này?');">
                                                         <?php echo csrf_field(); ?>
                                                         <input type="hidden" name="task_id" value="<?php echo (int) $task['id']; ?>">
                                                         <button type="submit" class="button button-small" style="background:#ef4444;color:#fff;border:none;cursor:pointer;">Xóa</button>

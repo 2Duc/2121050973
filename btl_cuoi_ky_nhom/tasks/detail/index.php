@@ -144,7 +144,7 @@ $error = flash('error');
                             <a class="button button-small" href="<?php echo e(app_url('tasks/edit/?task_id=' . (int) $taskId)); ?>">Sửa task</a>
                         <?php endif; ?>
                         <?php if ($canDeleteTask): ?>
-                            <form method="POST" action="<?php echo e(app_url('tasks/delete/')); ?>" style="display:inline;" onsubmit="return confirm('Bạn chắc chắn muốn xóa task này?');">
+                            <form method="POST" action="<?php echo e(app_url('tasks/delete/delete.php')); ?>" style="display:inline;" onsubmit="return confirm('Bạn chắc chắn muốn xóa task này?');">
                                 <?php echo csrf_field(); ?>
                                 <input type="hidden" name="task_id" value="<?php echo (int) $taskId; ?>">
                                 <button type="submit" class="button button-small" style="background:#ef4444;color:#fff;border:none;cursor:pointer;">Xóa task</button>

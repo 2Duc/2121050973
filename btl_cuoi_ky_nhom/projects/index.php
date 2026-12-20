@@ -51,7 +51,7 @@ $projects = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <span class="page-eyebrow">Quản lý</span>
                         <h1>Danh sách dự án</h1>
                     </div>
-                    <a class="button" href="<?php echo e(app_url('projects/create/')); ?>">+ Tạo dự án</a>
+                    <a class="button" href="<?php echo e(app_url('projects/create/create.php')); ?>">+ Tạo dự án</a>
                 </div>
 
                 <?php $flash = flash('success'); if ($flash): ?>
@@ -109,8 +109,8 @@ $projects = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <a class="button button-full" href="<?php echo e(app_url('tasks/board/?project_id=' . (int)$p['id'])); ?>">Vào dự án</a>
                                     <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/members/?project_id=' . (int)$p['id'])); ?>">Thành viên</a>
                                     <?php if ($isOwner): ?>
-                                        <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/edit/?project_id=' . (int)$p['id'])); ?>">Sửa</a>
-                                        <form method="POST" action="<?php echo e(app_url('projects/delete/')); ?>" style="display:inline;" onsubmit="return confirm('Bạn chắc chắn muốn xóa dự án này?');">
+                                        <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/edit/edit.php?project_id=' . (int)$p['id'])); ?>">Sửa</a>
+                                        <form method="POST" action="<?php echo e(app_url('projects/delete/delete.php')); ?>" style="display:inline;" onsubmit="return confirm('Bạn chắc chắn muốn xóa dự án này?');">
                                             <?php echo csrf_field(); ?>
                                             <input type="hidden" name="project_id" value="<?php echo (int)$p['id']; ?>">
                                             <button type="submit" class="button button-small" style="background:#ef4444;border-color:#ef4444;">Xóa</button>
