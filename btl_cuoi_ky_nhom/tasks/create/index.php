@@ -197,6 +197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="<?= e(app_url('assets/css/style.css')) ?>">
 
     <link rel="stylesheet" href="<?= e(app_url('assets/css/task-form.css')) ?>">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 
 <body>
@@ -389,7 +390,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     Hạn hoàn thành
                                 </label>
 
-                                <input type="date" name="deadline" id="deadline" value="<?= e($deadline) ?>">
+                               <input type="text"
+       name="deadline"
+       id="deadline"
+       placeholder="dd/mm/yyyy"
+       value="<?= e($deadline) ?>">
+
+<small>Nhập ngày trực tiếp hoặc chọn từ lịch.</small>
 
                             </div>
 
@@ -448,7 +455,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
         }
     </script>
+    <script>
+const deadlineText = document.getElementById('deadline_text');
+const deadlineDate = document.getElementById('deadline');
 
+if (deadlineText && deadlineDate) {
+    deadlineText.addEventListener('input', function () {
+        const value = this.value.trim();
+
+        this.setCustomValidity('');
+        deadlineDate.value = '';
+
+        if (value === '') return;
+
+        const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+        if (match) {
+            const iso = `${match[3]}-${match[2]}-${match[1]}`;
+            deadlineDate.value = iso;
+
+            if (deadlineDate.value === iso) return;
+        }
+
+        this.setCustomValidity('Vui lòng nhập ngày hợp lệ (dd/mm/yyyy).');
+    });
+
+    deadlineDate.addEventListener('change', function () {
+        deadlineText.value = this.value
+            ? this.value.split('-').reverse().join('/')
+            : '';
+
+        deadlineText.setCustomValidity('');
+    });
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+flatpickr("#deadline", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d/m/Y",
+    allowInput: true,
+    disableMobile: true,
+    position: "below",
+
+    onReady: function (selectedDates, dateStr, instance) {
+        instance.altInput.placeholder = "dd/mm/yyyy";
+        instance.altInput.maxLength = 10;
+        instance.altInput.inputMode = "numeric";
+
+        instance.altInput.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9/]/g, "");
+        });
+    }
+});
+</script>
 </body>
 
 </html>

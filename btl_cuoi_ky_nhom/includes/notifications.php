@@ -19,11 +19,11 @@ function create_notification(int $userId, string $type, string $message, ?string
         throw new InvalidArgumentException('Loại thông báo không hợp lệ.');
     }
 
-    $statement = $pdo->prepare(
-        'INSERT INTO notifications (user_id, type, title, message, link, is_read)
-         VALUES (?, ?, ?, ?, ?, 0)'
-    );
-    $statement->execute([$userId, $type, $message, $link]);
+   $statement = $pdo->prepare(
+    'INSERT INTO notifications (user_id, type, message, link, is_read)
+     VALUES (?, ?, ?, ?, 0)'
+);
+$statement->execute([$userId, $type, $message, $link]);
 }
 
 function count_unread(int $userId): int
