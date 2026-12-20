@@ -37,6 +37,12 @@ if (!$project) {
     exit('Không tìm thấy dự án.');
 }
 
+$canCreateTask = can_do($userId, (int) $projectId, 'task.create');
+$canUpdateTask = can_do($userId, (int) $projectId, 'task.update');
+$canDeleteTask = can_do($userId, (int) $projectId, 'task.delete');
+$role = project_role($pdo, $userId, (int) $projectId);
+$isOwner = $role === 'owner';
+
 $taskStatement = $pdo->prepare(
     'SELECT t.id, t.title, t.status, t.priority, t.deadline, u.full_name AS assignee_name
      FROM tasks t
@@ -92,11 +98,29 @@ $statusLabels = [
                         <span class="page-eyebrow">Task Board</span>
                         <h1><?php echo e($project['name']); ?></h1>
                     </div>
-                    <div class="view-switcher" aria-label="Chế độ hiển thị">
-                        <a class="<?php echo $view === 'kanban' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId)); ?>">Kanban</a>
-                        <a class="<?php echo $view === 'list' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId . '&view=list')); ?>">Danh sách</a>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                        <div class="view-switcher" aria-label="Chế độ hiển thị">
+                            <a class="<?php echo $view === 'kanban' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId)); ?>">Kanban</a>
+                            <a class="<?php echo $view === 'list' ? 'active' : ''; ?>" href="<?php echo e(app_url('tasks/board/?project_id=' . (int) $projectId . '&view=list')); ?>">Danh sách</a>
+                        </div>
+                        <?php if ($canCreateTask): ?>
+                            <a class="btn btn-primary" href="<?php echo e(app_url('tasks/create/?project_id=' . (int) $projectId)); ?>">+ Tạo task</a>
+                        <?php endif; ?>
+                        <?php if ($isOwner): ?>
+                            <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/edit/edit.php?project_id=' . (int) $projectId)); ?>">Sửa dự án</a>
+                            <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/members/?project_id=' . (int) $projectId)); ?>">Thành viên</a>
+                        <?php elseif (can_do($userId, (int) $projectId, 'member.add')): ?>
+                            <a class="button button-secondary button-small" href="<?php echo e(app_url('projects/members/?project_id=' . (int) $projectId)); ?>">Thành viên</a>
+                        <?php endif; ?>
                     </div>
                 </div>
+
+                <?php $flash = flash('success'); if ($flash): ?>
+                    <div class="alert alert-success"><?php echo e($flash); ?></div>
+                <?php endif; ?>
+                <?php $flash = flash('error'); if ($flash): ?>
+                    <div class="alert alert-error"><?php echo e($flash); ?></div>
+                <?php endif; ?>
 
                 <?php if ($view === 'kanban'): ?>
                     <section class="kanban-board" aria-label="Bảng công việc Kanban">
@@ -122,7 +146,19 @@ $statusLabels = [
                                                 <div><dt>Người được giao</dt><dd><?php echo e($task['assignee_name'] ?? 'Chưa giao'); ?></dd></div>
                                                 <div><dt>Deadline</dt><dd><?php echo e($task['deadline'] ?: 'Không có'); ?></dd></div>
                                             </dl>
-                                            <a class="task-detail-link" href="<?php echo e(app_url('tasks/detail/?id=' . (int) $task['id'])); ?>">Xem chi tiết →</a>
+                                            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;">
+                                                <a class="task-detail-link" href="<?php echo e(app_url('tasks/detail/?id=' . (int) $task['id'])); ?>">Xem chi tiết →</a>
+                                                <?php if ($canUpdateTask): ?>
+                                                    <a class="button button-small button-secondary" href="<?php echo e(app_url('tasks/edit/?task_id=' . (int) $task['id'])); ?>">Sửa</a>
+                                                <?php endif; ?>
+                                                <?php if ($canDeleteTask): ?>
+                                                    <form method="POST" action="<?php echo e(app_url('tasks/delete/delete.php')); ?>" style="display:inline;" onsubmit="return confirm('Xóa task này?');">
+                                                        <?php echo csrf_field(); ?>
+                                                        <input type="hidden" name="task_id" value="<?php echo (int) $task['id']; ?>">
+                                                        <button type="submit" class="button button-small" style="background:#ef4444;color:#fff;border:none;cursor:pointer;">Xóa</button>
+                                                    </form>
+                                                <?php endif; ?>
+                                            </div>
                                         </article>
                                     <?php endforeach; ?>
                                     <?php if (!$tasksByStatus[$status]): ?>
@@ -156,7 +192,21 @@ $statusLabels = [
                                             <td><span class="status-badge <?php echo e($task['status']); ?>"><?php echo e($statusLabels[$task['status']]); ?></span></td>
                                             <td><?php echo e($task['deadline'] ?: 'Không có'); ?></td>
                                             <td><span class="priority-badge <?php echo e($task['priority']); ?>"><?php echo e($priorityLabels[$task['priority']] ?? $task['priority']); ?></span></td>
-                                            <td><a class="button button-small" href="<?php echo e(app_url('tasks/detail/?id=' . (int) $task['id'])); ?>">Xem chi tiết</a></td>
+                                            <td>
+                                                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                                                    <a class="button button-small" href="<?php echo e(app_url('tasks/detail/?id=' . (int) $task['id'])); ?>">Chi tiết</a>
+                                                    <?php if ($canUpdateTask): ?>
+                                                        <a class="button button-small button-secondary" href="<?php echo e(app_url('tasks/edit/?task_id=' . (int) $task['id'])); ?>">Sửa</a>
+                                                    <?php endif; ?>
+                                                    <?php if ($canDeleteTask): ?>
+                                                        <form method="POST" action="<?php echo e(app_url('tasks/delete/')); ?>" style="display:inline;" onsubmit="return confirm('Xóa task này?');">
+                                                            <?php echo csrf_field(); ?>
+                                                            <input type="hidden" name="task_id" value="<?php echo (int) $task['id']; ?>">
+                                                            <button type="submit" class="button button-small" style="background:#ef4444;color:#fff;border:none;cursor:pointer;">Xóa</button>
+                                                        </form>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </td>
                                         </tr>
                                     <?php endforeach; ?>
                                     <?php if (!$tasks): ?>

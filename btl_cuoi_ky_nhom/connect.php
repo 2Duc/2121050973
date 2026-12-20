@@ -2,7 +2,7 @@
     $serverName = 'localhost';
     $userName = 'root';
     $password = '';
-    $dbname = 'netflix';
+    $dbname = 'task_management';
 
     // Create connection
     $conn = mysqli_connect($serverName, $userName, $password, $dbname);
