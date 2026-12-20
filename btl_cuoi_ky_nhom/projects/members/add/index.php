@@ -52,16 +52,34 @@ if ($checkStatement->fetch()) {
     exit('Người dùng đã là thành viên của dự án.');
 }
 
-$insertStatement = $pdo->prepare(
-    'INSERT INTO project_members (project_id, user_id, role) VALUES (?, ?, ?)'
-);
-$insertStatement->execute([$projectId, $userId, $role]);
+$pdo->beginTransaction();
+try {
+    $insertStatement = $pdo->prepare(
+        'INSERT INTO project_members (project_id, user_id, role) VALUES (?, ?, ?)'
+    );
+    $insertStatement->execute([$projectId, $userId, $role]);
 
-create_notification(
-    (int) $userId,
-    'added_to_project',
-    'Bạn đã được thêm vào dự án ' . $project['name'] . ' với vai trò ' . $role,
-    'projects/'
-);
+    create_notification(
+        (int) $userId,
+        'added_to_project',
+        'Bạn đã được thêm vào dự án ' . $project['name'] . ' với vai trò ' . $role,
+        'projects/'
+    );
+
+    notify_project_members(
+        (int) $projectId,
+        'added_to_project',
+        'Một thành viên mới đã được thêm vào dự án ' . $project['name'] . '.',
+        'projects/members/?project_id=' . (int) $projectId,
+        (int) $userId
+    );
+
+    $pdo->commit();
+} catch (Throwable $ex) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    throw $ex;
+}
 
 redirect('projects/members/?project_id=' . (int) $projectId);

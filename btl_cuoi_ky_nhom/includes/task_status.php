@@ -1,9 +1,12 @@
 <?php
-    require_once __DIR__ . '../connect.php';
+    require_once __DIR__ . '/../connect.php';
     require_once __DIR__ . '/helpers.php';
 
     function change_task_status($task_id, $new_status, $user_id) {
         global $conn;
+
+        $task_id = (int) $task_id;
+        $user_id = (int) $user_id;
 
         // Lấy task hiện tại
         $sql = "SELECT * FROM tasks WHERE id=$task_id";
@@ -12,7 +15,7 @@
         if (mysqli_num_rows($result) == 0) {
             return false;
         }
-        $task = mysqli_num_rows($result);
+        $task = mysqli_fetch_assoc($result);
 
         // Kiểm tra quyền
         $allowed = false;
@@ -33,7 +36,7 @@
         }
 
         // Kiểm tra new_status hợp lệ
-        $valid = ['todo', 'inprogress', 'review', 'done'];
+        $valid = ['todo', 'in_progress', 'review', 'done'];
         if (!in_array($new_status, $valid)) {
             return false;
         }
