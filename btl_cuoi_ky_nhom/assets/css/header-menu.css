@@ -1,0 +1,71 @@
+.account-menu {
+    position: relative;
+}
+
+.account-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.account-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-arrow {
+    color: #667085;
+    font-size: 14px;
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 280px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.account-menu-heading {
+    margin-top: 14px;
+    padding: 10px 0;
+    border-top: 1px solid #e4e7ec;
+    font-size: 13px;
+    font-weight: 600;
+    color: #667085;
+}
+
+.account-dropdown a,
+.account-logout {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #172033;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.account-dropdown a:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.account-logout {
+    color: #ef4444;
+}
+
+.account-logout:hover {
+    background: #fef2f2;
+}
