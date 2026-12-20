@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/csrf.php';
+
 $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
 $isDashboard = str_contains($scriptName, '/dashboard/');
 $isProjects = str_contains($scriptName, '/projects/');

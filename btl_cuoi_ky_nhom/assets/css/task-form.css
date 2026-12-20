@@ -1,0 +1,86 @@
+/* Form tạo và chỉnh sửa công việc */
+
+.task-form-card {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.task-form {
+    display: grid;
+    gap: 18px;
+}
+
+.task-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.task-form-group input,
+.task-form-group select,
+.task-form-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--surface);
+}
+
+.task-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.task-form-group input:focus,
+.task-form-group select:focus,
+.task-form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.task-form-group small {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.task-form-required {
+    color: var(--danger);
+}
+
+.task-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.task-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+
+
+@media (max-width: 680px) {
+    .task-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form-actions {
+        flex-direction: column;
+    }
+
+    .task-form-actions .button {
+        width: 100%;
+    }
+}

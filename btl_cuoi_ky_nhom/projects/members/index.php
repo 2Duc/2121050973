@@ -56,13 +56,14 @@ $base = app_url('projects/members/');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thành viên dự án</title>
     <link rel="stylesheet" href="<?php echo e(app_url('assets/css/style.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(app_url('assets/css/members.css')); ?>">
 </head>
 <body class="app-body">
     <div class="app-shell">
         <?php require __DIR__ . '/../../includes/sidebar.php'; ?>
         <div class="app-main">
             <?php require __DIR__ . '/../../includes/header.php'; ?>
-            <main class="main-content">
+            <main class="main-content members-page">
                 <div class="page-heading">
                     <div>
                         <span class="page-eyebrow">Dự án</span>
