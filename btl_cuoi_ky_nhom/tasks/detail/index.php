@@ -96,6 +96,7 @@ $priorityLabels = [
     'urgent' => 'Khẩn cấp',
 ];
 
+
 $historyStatement = $pdo->prepare(
     'SELECT h.old_status, h.new_status,
             h.changed_at, u.full_name
@@ -128,6 +129,54 @@ $error = flash('error');
 </head>
 
 <body class="app-body">
+
+<div class="app-shell">
+
+    <?php require __DIR__ . '/../../includes/sidebar.php'; ?>
+
+    <div class="app-main">
+
+        <?php require __DIR__ . '/../../includes/header.php'; ?>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="page-eyebrow">
+                        Chi tiết công việc
+                    </span>
+
+                    <h1><?= e($task['title']) ?></h1>
+                </div>
+
+                <div class="task-detail-actions">
+
+                    <a class="button button-secondary"
+                       href="<?= e(app_url('projects/')) ?>">
+                        Quay lại dự án
+                    </a>
+
+                    <?php if ($canEdit): ?>
+
+                        <a class="button"
+                           href="<?= e(app_url('tasks/edit/?id=' . $taskId)) ?>">
+                            Chỉnh sửa
+                        </a>
+
+                    <?php endif; ?>
+
+                </div>
+
+            </div>
+
+            <?php if ($success): ?>
+
+                <div class="task-success">
+                    <?= e($success) ?>
+                </div>
+
+
     <div class="app-shell">
         <?php require __DIR__ . '/../../includes/sidebar.php'; ?>
         <div class="app-main">
@@ -238,6 +287,7 @@ $error = flash('error');
                 <div class="task-success">
                     <?= e($success) ?>
                 </div>
+
 
             <?php endif; ?>
 
