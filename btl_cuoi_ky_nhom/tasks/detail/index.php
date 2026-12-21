@@ -135,18 +135,39 @@ $error = flash('error');
 
                 <div class="task-detail-actions">
 
-                    <a class="button button-secondary"
-                       href="<?= e(app_url('projects/')) ?>">
-                        Quay lại dự án
-                    </a>
+    <a class="button button-secondary"
+       href="<?= e(app_url('tasks/board/?project_id=' . $projectId)) ?>">
+        Quay lại board
+    </a>
 
-                    <?php if ($canEdit): ?>
+    <?php if ($canUpdateTask): ?>
 
-                        <a class="button"
-                           href="<?= e(app_url('tasks/edit/?id=' . $taskId)) ?>">
-                            Chỉnh sửa
-                        </a>
+        <a class="button"
+           href="<?= e(app_url('tasks/edit/?id=' . $taskId)) ?>">
+            Chỉnh sửa
+        </a>
 
+    <?php endif; ?>
+
+    <?php if ($canDeleteTask): ?>
+
+        <form method="POST"
+              action="<?= e(app_url('tasks/delete/delete.php')) ?>"
+              onsubmit="return confirm('Bạn chắc chắn muốn xóa công việc này?');">
+
+            <?= csrf_field() ?>
+
+            <input type="hidden"
+                   name="task_id"
+                   value="<?= (int) $taskId ?>">
+
+            <button type="submit"
+                    class="button"
+                    style="background:#ef4444;color:white;">
+                Xóa công việc
+            </button>
+
+        </form>
                     <?php endif; ?>
 
                     <?php if ($canDeleteTask): ?>
@@ -167,9 +188,9 @@ $error = flash('error');
 
                         </form>
 
-                    <?php endif; ?>
+    <?php endif; ?>
 
-                </div>
+</div>
 
             </div>
 

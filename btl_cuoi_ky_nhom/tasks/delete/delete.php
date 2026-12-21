@@ -42,5 +42,6 @@ $stmt = $pdo->prepare(
 );
 $stmt->execute([$userId, $projectId]);
 
+     
 flash('success', 'Đã xóa task');
 redirect('tasks/board/?project_id=' . $projectId);
