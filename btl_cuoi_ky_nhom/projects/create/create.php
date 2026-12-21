@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../includes/notifications.php';
 
 require_login();
 $userId = current_user_id();
@@ -24,8 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $pdo->beginTransaction();
         try {
+            $pdo->beginTransaction();
+
             $stmt = $pdo->prepare(
                 'INSERT INTO projects (name, description, owner_id, status, created_at)
                  VALUES (?, ?, ?, "active", NOW())'
@@ -39,11 +41,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             $stmt->execute([$projectId, $userId]);
 
+            notify_project_members(
+                $projectId,
+                'project_created',
+                'Dự án mới: ' . $old['name'],
+                'tasks/board/?project_id=' . $projectId
+            );
+
             $pdo->commit();
             flash('success', 'Tạo dự án thành công');
             redirect('projects/');
         } catch (Throwable $ex) {
-            $pdo->rollBack();
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('Project creation failed: ' . $ex->getMessage());
             $errors[] = 'Lỗi tạo dự án, vui lòng thử lại';
         }
     }

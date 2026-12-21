@@ -57,16 +57,34 @@ if ((string) $oldRole === 'owner' && $newRole !== 'owner') {
     }
 }
 
-$updateStatement = $pdo->prepare(
-    'UPDATE project_members SET role = ? WHERE project_id = ? AND user_id = ?'
-);
-$updateStatement->execute([$newRole, $projectId, $userId]);
+$pdo->beginTransaction();
+try {
+    $updateStatement = $pdo->prepare(
+        'UPDATE project_members SET role = ? WHERE project_id = ? AND user_id = ?'
+    );
+    $updateStatement->execute([$newRole, $projectId, $userId]);
 
-create_notification(
-    (int) $userId,
-    'role_changed',
-    'Vai trò của bạn trong dự án ' . $project['name'] . ' đã đổi thành ' . $newRole,
-    'projects/members/?project_id=' . (int) $projectId
-);
+    create_notification(
+        (int) $userId,
+        'role_changed',
+        'Vai trò của bạn trong dự án ' . $project['name'] . ' đã đổi thành ' . $newRole,
+        'projects/members/?project_id=' . (int) $projectId
+    );
+
+    notify_project_members(
+        (int) $projectId,
+        'role_changed',
+        'Vai trò một thành viên trong dự án ' . $project['name'] . ' đã được cập nhật.',
+        'projects/members/?project_id=' . (int) $projectId,
+        (int) $userId
+    );
+
+    $pdo->commit();
+} catch (Throwable $ex) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    throw $ex;
+}
 
 redirect('projects/members/?project_id=' . (int) $projectId);

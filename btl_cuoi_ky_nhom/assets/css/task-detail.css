@@ -82,6 +82,17 @@
     gap: 10px;
 }
 
+.task-detail-actions .button-danger {
+    border-color: #dc2626;
+    color: #fff;
+    background: #dc2626;
+}
+
+.task-detail-actions .button-danger:hover {
+    border-color: #b91c1c;
+    background: #b91c1c;
+}
+
 .task-success {
     margin-bottom: 18px;
     padding: 12px 16px;

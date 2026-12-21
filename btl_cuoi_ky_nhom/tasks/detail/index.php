@@ -50,6 +50,7 @@ $role = project_role($pdo, $userId, $projectId);
 
 $canEdit = can_do($userId, $projectId, 'task.update')
     && $task['project_status'] === 'active';
+$canDeleteTask = can_do($userId, $projectId, 'task.delete');
 
 $canComment = can_do($userId, $projectId, 'comment');
 
@@ -78,24 +79,6 @@ $commentStatement = $pdo->prepare(
 
 $commentStatement->execute([$taskId]);
 $comments = $commentStatement->fetchAll();
-
-$role = project_role($pdo, $userId, $projectId);
-$canUpdateTask = can_do($userId, $projectId, 'task.update');
-$canDeleteTask = can_do($userId, $projectId, 'task.delete');
-
-$statusLabels = [
-    'todo' => 'Chờ xử lý',
-    'in_progress' => 'Đang làm',
-    'review' => 'Chờ review',
-    'done' => 'Hoàn thành',
-];
-$priorityLabels = [
-    'low' => 'Thấp',
-    'medium' => 'Trung bình',
-    'high' => 'Cao',
-    'urgent' => 'Khẩn cấp',
-];
-
 
 $historyStatement = $pdo->prepare(
     'SELECT h.old_status, h.new_status,
@@ -185,6 +168,25 @@ $error = flash('error');
             </button>
 
         </form>
+                    <?php endif; ?>
+
+                    <?php if ($canDeleteTask): ?>
+
+                        <form method="post"
+                              action="<?= e(app_url('tasks/delete/delete.php')) ?>"
+                              onsubmit="return confirm('Bạn chắc chắn muốn xóa công việc này?');">
+
+                            <?= csrf_field() ?>
+
+                            <input type="hidden"
+                                   name="task_id"
+                                   value="<?= (int) $taskId ?>">
+
+                            <button type="submit" class="button button-small button-danger">
+                                Xóa công việc
+                            </button>
+
+                        </form>
 
     <?php endif; ?>
 

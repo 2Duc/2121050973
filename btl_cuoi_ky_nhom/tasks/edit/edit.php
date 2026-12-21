@@ -82,37 +82,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $stmt = $pdo->prepare(
-            'UPDATE tasks
-             SET title = ?, description = ?, assignee_id = ?,
-                 priority = ?, deadline = ?, updated_at = NOW()
-             WHERE id = ?'
-        );
-        $stmt->execute([
-            $old['title'], $old['description'],
-            $old['assignee_id'],
-            $old['priority'],
-            $old['deadline'] !== '' ? $old['deadline'] : null,
-            $taskId,
-        ]);
-
-        // Nếu assignee thay đổi -> thông báo cho assignee mới
-        if ($old['assignee_id'] !== null
-            && $old['assignee_id'] != $task['assignee_id']
-            && $old['assignee_id'] !== $userId) {
-            create_notification(
-                $old['assignee_id'],
-                'task_assigned',
-                "Bạn được giao task {$old['title']}",
-                'tasks/detail/?id=' . $taskId
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare(
+                'UPDATE tasks
+                 SET title = ?, description = ?, assignee_id = ?,
+                     priority = ?, deadline = ?, updated_at = NOW()
+                 WHERE id = ?'
             );
-        }
+            $stmt->execute([
+                $old['title'], $old['description'],
+                $old['assignee_id'],
+                $old['priority'],
+                $old['deadline'] !== '' ? $old['deadline'] : null,
+                $taskId,
+            ]);
 
-        $stmt = $pdo->prepare(
-            'INSERT INTO activity_logs (user_id, project_id, task_id, action, description, created_at)
-             VALUES (?, ?, ?, "update_task", "Cập nhật task", NOW())'
-        );
-        $stmt->execute([$userId, $projectId, $taskId]);
+            $assigneeId = $old['assignee_id'] !== null
+                ? (int) $old['assignee_id']
+                : null;
+            $assignmentNotificationSent = $assigneeId !== null
+                && $assigneeId !== (int) $task['assignee_id']
+                && $assigneeId !== $userId;
+
+            if ($assignmentNotificationSent) {
+                create_notification(
+                    $assigneeId,
+                    'task_assigned',
+                    "Bạn được giao task {$old['title']}",
+                    'tasks/detail/?id=' . $taskId
+                );
+            }
+
+            notify_project_members(
+                $projectId,
+                'task_updated',
+                'Task đã được cập nhật: ' . $old['title'],
+                'tasks/detail/?id=' . $taskId,
+                $assignmentNotificationSent ? $assigneeId : null
+            );
+
+            $stmt = $pdo->prepare(
+                'INSERT INTO activity_logs (user_id, project_id, task_id, action, description, created_at)
+                 VALUES (?, ?, ?, "update_task", "Cập nhật task", NOW())'
+            );
+            $stmt->execute([$userId, $projectId, $taskId]);
+
+            $pdo->commit();
+        } catch (Throwable $ex) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $ex;
+        }
 
         flash('success', 'Cập nhật task thành công');
         redirect('tasks/detail/?id=' . $taskId);
